@@ -480,7 +480,7 @@ def test_sweep_cell_dtype_and_loader_execute(monkeypatch: pytest.MonkeyPatch) ->
         seen["kwargs"] = kwargs
         return _Module()
 
-    diffusers = importlib.import_module("diffusers")
+    diffusers = pytest.importorskip("diffusers")
     monkeypatch.setattr(diffusers.AutoencoderKLWan, "from_pretrained", from_pretrained)
     namespace["loader"]("wan2_1")
     assert seen["kwargs"]["torch_dtype"] == "bf16"
